@@ -15,12 +15,14 @@ def parse_groot_results(groot_output_file):
         output=output[["Gene",file_name]]
     except pd.errors.EmptyDataError:
         print(f"Warning GROOT output: {file_name} is empty.")
+        output=pd.DataFrame(columns=["Gene", file_name])
         output[file_name]=0
     return output
 
 def parse_ariba_results(ariba_output_file, ariba_summary_file):
     mapping={}
     file_name = os.path.basename(ariba_output_file)
+    summary = pd.DataFrame(columns=["Gene", file_name])
     click.echo(f"Processing ARIBA output: {file_name}")
     try:
         output = pd.read_csv(ariba_output_file, sep="\t", header=0) # Assuming TSV format
@@ -47,6 +49,7 @@ def parse_ariba_results(ariba_output_file, ariba_summary_file):
         summary = summary[summary[file_name] != 0]
     except pd.errors.EmptyDataError:
         print(f"Warning ARIBA summary: {ariba_summary_file} is empty")
+        summary = pd.DataFrame(columns=["Gene", file_name])
 
     return summary
 
@@ -62,6 +65,7 @@ def parse_karga_results(karga_output_file):
         output=output[["GeneIdx", "PercentGeneCovered"]].rename(columns={"GeneIdx": "Gene", "PercentGeneCovered": file_name})
     except pd.errors.EmptyDataError:
         print(f"Warning: {file_name} is empty.")
+        output=pd.DataFrame(columns=["Gene", file_name])
         output[file_name]=0
     
     return output
@@ -70,7 +74,7 @@ def parse_srst2_results(srst2_output_file):
 
     #file = srst2_output_file.replace("__genes__", "__fullgenes__")
     file_name = os.path.basename(srst2_output_file).replace("_fullgenes_sequence_results.txt", "")
-    click.echo(f"Processing ARGprofiler output: {file_name}")
+    click.echo(f"Processing SRST2 output: {file_name}")
     try:
         output = pd.read_csv(srst2_output_file, sep="\t", header=0) # Read txt file
         output = output[["gene"]]
@@ -79,10 +83,12 @@ def parse_srst2_results(srst2_output_file):
             
     except pd.errors.EmptyDataError:
         print(f"Warning: {srst2_output_file} is empty.")
+        output=pd.DataFrame(columns=["Gene", file_name])
         output[file_name]=0
             
     except FileNotFoundError:
         print(f"Warning: {srst2_output_file} not found.")
+        output=pd.DataFrame(columns=["Gene", file_name])
         output[file_name] = 0  # Add missing file column with zeros
 
     return output
@@ -99,10 +105,12 @@ def parse_argprofiler_results(argprofiler_output_file):
 
     except pd.errors.EmptyDataError:
         print(f"Warning: {file_name} is empty.")
+        output=pd.DataFrame(columns=["Gene", file_name])
         output[file_name]=0
 
     except FileNotFoundError:
         print(f"Warning: {file_name} not found.")
+        output=pd.DataFrame(columns=["Gene", file_name])
         output[file_name] = 0
     return output
 
