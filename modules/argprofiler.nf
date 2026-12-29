@@ -47,7 +47,7 @@ process mapstat_filter {
         -i ${mapstat} \\
         -o ARGprofiler_report_${sample_name}.txt \\
         -r ${refdata} \\
-        -a ${sample_name}.mapstat \\
+        -a ${sample_name}.mapstat.all \\
         ${params.mapstat_filter_args} \\
         -v
     """
