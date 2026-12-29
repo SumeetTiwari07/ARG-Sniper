@@ -123,7 +123,6 @@ workflow {
     if (!params.skip_karga) file(params.kargadb, checkIfExists: true)
     if (!params.skip_srst2) file(params.srst2db, checkIfExists: true)
     if (!params.skip_kma) {
-        file(params.argprofilerdb, checkIfExists: true)
         file(params.argprofilerdb_refdata, checkIfExists: true)
     }
     file(params.metadata_file, checkIfExists: true)
