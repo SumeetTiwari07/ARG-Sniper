@@ -16,7 +16,8 @@ process groot_align {
 
     shell:
     '''
-    groot align -i !{params.grootdb}  -f !{R1_fastq},!{R2_fastq} -p !{params.NCPUS} | groot report -c !{params.groot_cov} > groot_report_!{sample_name}.tsv
+    set -o pipefail
+    groot align -i !{params.grootdb}  -f !{R1_fastq},!{R2_fastq} -p !{task.cpus} | groot report -c !{params.groot_cov} > groot_report_!{sample_name}.tsv
     mv groot.log groot_!{sample_name}.log
     '''
 }
