@@ -68,7 +68,7 @@ The pipeline expects these database inputs:
 | `aribadb` | Prepared ARIBA database directory |
 | `kargadb` | KARGA database FASTA |
 | `srst2db` | SRST2 gene database FASTA |
-| `argprofilerdb` | ARGprofiler KMA index/prefix |
+| `argprofilerdb` | ARGprofiler KMA index name/prefix passed to `kma -t_db` |
 | `argprofilerdb_refdata` | Reference name/length table for the same KMA index |
 | `metadata_file` | panARG annotation TSV |
 
@@ -246,7 +246,9 @@ trace, and timeline outputs.
 - **Database validation failure:** verify that the path exists and is accessible
   from the compute nodes.
 - **ARGprofiler database mismatch:** ensure `argprofilerdb_refdata` was generated
-  from the same KMA index supplied by `argprofilerdb`.
+  from the same KMA index prefix supplied by `argprofilerdb`. The prefix itself
+  is not necessarily a file path, so the pipeline validates the refdata file
+  and passes the prefix unchanged to KMA.
 - **Slurm time limit:** check the partition limit and adjust `srst2_time`, or
   use a partition that permits the required wall time.
 - **Python/Pandas failure:** verify that Python and Pandas are available in the
