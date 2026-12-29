@@ -12,6 +12,15 @@
 source activate nextflow
 export NXF_OFFLINE=true &&
 export NXF_SINGULARITY_HOME_MOUNT=true &&
-nextflow run /hpc-home/zaf24vof/Documents/ARG-Sniper/ARG-Sniper-pipeline.nf\
+
+PARAMS_ARGS=()
+if [ -n "${PARAMS_FILE:-}" ]; then
+    PARAMS_ARGS=(-params-file "$PARAMS_FILE")
+fi
+
+nextflow run /hpc-home/zaf24vof/Documents/ARG-Sniper/main.nf \
+ -profile qib \
  -with-report \
- -profile qib
+ -with-trace \
+ -with-timeline \
+ "${PARAMS_ARGS[@]}"
