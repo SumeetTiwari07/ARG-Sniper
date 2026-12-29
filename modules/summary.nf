@@ -1,5 +1,6 @@
 process summarize_results {
     tag "Summary"
+    container "${params.container__summary}"
     publishDir "${params.OUTPUT}", mode: 'copy'
     
     input:
